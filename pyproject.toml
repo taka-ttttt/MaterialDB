@@ -1,7 +1,46 @@
 [project]
 name = "materialdb"
 version = "0.1.0"
-description = "Add your description here"
+description = "Material database CRUD application for LS-DYNA material cards"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "alembic>=1.18.4",
+    "boto3>=1.43.18",
+    "fastapi>=0.136.3",
+    "httpx>=0.28.1",
+    "nicegui>=3.12.1",
+    "psycopg[binary]>=3.3.4",
+    "pydantic-settings>=2.14.1",
+    "sqlalchemy>=2.0.50",
+    "uvicorn[standard]>=0.48.0",
+]
+
+[project.scripts]
+materialdb-api = "materialdb.api.main:run"
+materialdb-admin = "materialdb.admin.main:run"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.15.15",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/materialdb"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008", "UP047"]
